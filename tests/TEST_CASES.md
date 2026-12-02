@@ -1,0 +1,54 @@
+
+# FairCore - Test Cases
+
+## 1. FCFS Scheduling
+- Test: Processes with different arrival times.
+- Expected: Processes execute in arrival order.
+- Check: CT, TAT, WT, RT and Gantt chart.
+
+## 2. SJF Scheduling
+- Test: Processes with different burst times.
+- Expected: The available process with the shortest burst time executes first.
+- Check: Scheduling order and waiting time.
+
+## 3. Round Robin Scheduling
+- Test: Multiple processes with a fixed time quantum.
+- Expected: Processes execute in turns according to the time quantum.
+- Check: Gantt chart and completion times.
+
+## 4. Priority Scheduling
+- Test: Processes with different priorities.
+- Expected: Higher-priority processes execute first.
+- Check: Scheduling order and waiting time.
+
+## 5. Priority Aging
+- Test: A low-priority process waits while other processes execute.
+- Expected: Its effective priority improves according to the aging settings.
+- Check: Compare scheduling with aging enabled and disabled.
+
+## 6. Starvation Detection
+- Test: A process waits longer than the selected threshold.
+- Expected: The process is identified as potentially starved.
+- Check: Starvation detection message.
+
+## 7. Invalid Input
+- Test: Enter negative arrival time, zero burst time, or duplicate process IDs.
+- Expected: Invalid input is rejected.
+- Check: The program does not accept invalid process data.
+
+## 8. File Input
+- Test: Load process information from examples/processes.txt.
+- Expected: Valid process data is loaded successfully.
+- Check: Input validation and scheduling results.
+
+## 9. Edge Cases
+- Test: Processes arrive at different times, including idle CPU periods.
+- Expected: The Gantt chart displays CPU idle time correctly.
+- Check: Completion times and Gantt chart intervals.
+
+---
+
+## Testing Status
+
+Actual test results will be recorded after running each test.
+

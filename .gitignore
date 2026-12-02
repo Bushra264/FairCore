@@ -1,0 +1,24 @@
+
+# Compiled program files
+faircore
+faircore.exe
+*.exe
+*.o
+*.obj
+
+# Build folders
+build/
+
+# Temporary files
+*.tmp
+*~
+
+# Visual Studio Code settings
+.vscode/
+
+# Visual Studio settings
+.vs/
+
+# Operating system files
+.DS_Store
+Thumbs.db

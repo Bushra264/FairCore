@@ -1,0 +1,132 @@
+FairCore - Test Report
+
+1. Introduction
+
+This document describes the testing performed on FairCore, a CPU Scheduling Simulator developed using C++17.
+
+The purpose of testing is to check whether the scheduling algorithms work correctly, the program accepts valid inputs, rejects invalid inputs and displays the expected results.
+
+2. Testing Environment
+
+- Programming Language: C++
+- Standard: C++17
+- Operating System: Windows 11 / Ubuntu Linux
+- Compiler:G++
+- Code Editor: Visual Studio Code
+
+3. Features Tested
+
+The following features were tested during development:
+
+1. Manual process input.
+2. File-based process input.
+3. Input validation.
+4. FCFS scheduling.
+5. Non-Preemptive SJF scheduling.
+6. Round Robin scheduling.
+7. Non-Preemptive Priority scheduling.
+8. SRTF scheduling.
+9. Preemptive Priority scheduling.
+10. Gantt chart generation.
+11. Completion, turnaround, waiting and response time calculations.
+12. Average waiting and turnaround time calculations.
+13. CPU utilization and throughput.
+14. Starvation detection.
+15. Priority aging.
+16. Scheduling algorithm comparison.
+
+4. Test Cases
+
+Test Case 1: Manual Input
+
+**Purpose:** Check whether the program accepts process information entered manually.
+
+**Expected Result:** The program should accept valid process details and display the scheduling results.
+
+**Status:** Tested.
+
+Test Case 2: Invalid Process Information
+
+**Purpose:** Check how the program handles invalid values such as negative arrival time, zero burst time and duplicate PID.
+
+**Expected Result:** The program should reject invalid process information and ask for valid input.
+
+**Status:** Tested.
+
+Test Case 3: FCFS Scheduling
+
+**Purpose:** Check whether processes execute according to their arrival times.
+
+**Expected Result:** The earliest arriving process should execute first, with the documented tie-breaking rules applied.
+
+**Status:** Tested.
+
+Test Case 4: SJF Scheduling
+
+**Purpose:** Check whether the process with the shortest burst time is selected among the available processes.
+
+**Expected Result:** The shortest available job should execute first.
+
+**Status:** Tested.
+
+Test Case 5: Round Robin Scheduling
+
+**Purpose:** Check whether each process receives CPU time according to the given time quantum.
+
+**Expected Result:** Processes should execute in ready queue order, and unfinished processes should return to the queue.
+
+**Status:** Tested.
+
+Test Case 6: Priority Scheduling
+
+**Purpose:** Check whether the process with the highest priority is selected first.
+
+**Expected Result:** A smaller priority number should represent a higher priority.
+
+**Status:** Tested.
+
+Test Case 7: Gantt Chart
+
+**Purpose:** Check whether the program displays process execution order and time intervals.
+
+**Expected Result:** The Gantt chart should display process names, execution intervals and CPU idle periods when applicable.
+
+**Status:** Tested.
+
+Test Case 8: Performance Metrics
+
+**Purpose:** Check the calculation of CT, TAT, WT and RT.
+
+**Expected Result:** The program should calculate and display the correct process metrics and averages.
+
+**Status:** Tested.
+
+Test Case 9: Starvation Detection
+
+**Purpose:** Check whether processes with waiting times above the user-defined threshold are reported.
+
+**Expected Result:** The program should identify processes whose waiting time exceeds the selected threshold.
+
+**Status:** Tested.
+
+Test Case 10: Priority Aging
+
+**Purpose:** Check whether waiting processes receive improved effective priority over time.
+
+**Expected Result:** The aging mechanism should improve the priority of waiting processes according to the configured aging amount and interval.
+
+**Status:** Tested.
+
+Test Case 11: Algorithm Comparison
+
+**Purpose:** Compare the performance of different scheduling algorithms.
+
+**Expected Result:** The program should display comparison results for the supported scheduling algorithms.
+
+**Status:** Tested.
+
+5. Testing Summary
+
+Testing was performed during development using different process inputs and scheduling configurations.
+
+The main purpose was to verify the scheduling logic, calculations, input validation, Gantt chart and additional
