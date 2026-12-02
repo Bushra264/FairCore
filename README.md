@@ -68,7 +68,7 @@ FairCore/
 - C++17 compatible compiler
 - g++ compiler
 - Make utility
-- Ubuntu/Linux environment
+
 
 ## How to Compile
 
