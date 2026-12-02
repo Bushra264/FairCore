@@ -1,5 +1,5 @@
 
-# Compiled program files
+# FairCore compiled program files
 faircore
 faircore.exe
 *.exe
@@ -8,9 +8,14 @@ faircore.exe
 
 # Build folders
 build/
+Build/
+build-*/
 
 # Temporary files
 *.tmp
+*.log
+*.bak
+*.swp
 *~
 
 # Visual Studio Code settings
@@ -22,3 +27,23 @@ build/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# C++ compiled files
+*.d
+*.slo
+*.lo
+*.gch
+*.pch
+*.ilk
+*.pdb
+*.so
+*.dylib
+*.dll
+*.a
+*.lib
+*.out
+
+# Debug and test files
+*.dwo
+Testing/
+.cache/

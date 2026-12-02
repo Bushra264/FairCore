@@ -1,4 +1,6 @@
+
 # FairCore
+
 ### A CPU Scheduling Simulator with Starvation Detection and Priority Aging
 
 ## Overview
@@ -50,22 +52,11 @@ It also demonstrates process starvation and how Priority Aging can help improve 
 ```text
 FairCore/
 ├── src/
-│   └── main.cpp
 ├── include/
 ├── tests/
-│   └── TEST_CASES.md
 ├── examples/
-│   └── processes.txt
 ├── docs/
-│   ├── PROPOSAL.md
-│   ├── DESIGN.md
-│   ├── OS_CONCEPTS.md
-│   ├── USER_GUIDE.md
-│   ├── CODE_EXPLANATIONS.md
-│   ├── AI_USAGE_LOG.md
-│   ├── TEST_REPORT.md
 │   └── progress/
-├── build/
 ├── Makefile
 ├── .gitignore
 ├── LICENSE
@@ -93,7 +84,7 @@ This compiles the program and creates the executable inside the `build` folder.
 
 ## How to Run
 
-Run the following command:
+Run:
 
 ```bash
 make run
