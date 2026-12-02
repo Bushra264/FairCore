@@ -45,7 +45,6 @@ It also demonstrates process starvation and how Priority Aging can help improve 
 - g++ Compiler
 - Visual Studio Code
 - Git and GitHub
-- Ubuntu/Linux terminal
 
 ## Project Structure
 
