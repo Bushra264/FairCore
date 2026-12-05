@@ -1,14 +1,13 @@
-
 CXX = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra -pedantic
 TARGET = build/faircore
-SOURCE = src/main.cpp
+SOURCES = $(wildcard src/*.cpp)
 
 all: $(TARGET)
 
-$(TARGET): $(SOURCE)
+$(TARGET): $(SOURCES)
 	mkdir -p build
-	$(CXX) $(CXXFLAGS) -Iinclude $(SOURCE) -o $(TARGET)
+	$(CXX) $(CXXFLAGS) -Iinclude $(SOURCES) -o $(TARGET)
 
 run: all
 	./$(TARGET)
