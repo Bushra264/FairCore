@@ -14,11 +14,19 @@
 - Starvation Detection: No process exceeded threshold.
 **Status: PASSED**
 
-
 ## 2. SJF Scheduling
 - Test: Processes with different burst times.
 - Expected: The available process with the shortest burst time executes first.
 - Check: Scheduling order and waiting time.
+**Actual Test Results:**
+- Gantt Chart: P1 (0-7), P3 (7-8), P4 (8-10), P2 (10-14).
+- Completion Times: 7, 14, 8, 10.
+- Average Turnaround Time: 7.
+- Average Waiting Time: 3.5.
+- CPU Utilization: 100%.
+
+**Status: PASSED**
+
 
 ## 3. Round Robin Scheduling
 - Test: Multiple processes with a fixed time quantum.
