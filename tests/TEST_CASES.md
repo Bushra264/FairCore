@@ -32,6 +32,15 @@
 - Test: Multiple processes with a fixed time quantum.
 - Expected: Processes execute in turns according to the time quantum.
 - Check: Gantt chart and completion times.
+**Actual Test Results:**
+- Gantt Chart: P1 (0-2), P2 (2-4), P3 (4-5), P1 (5-7), P2 (7-8), P1 (8-9).
+- Completion Times: 9, 8, 5.
+- Average Turnaround Time: 7.33.
+- Average Waiting Time: 4.33.
+- CPU Utilization: 100%.
+
+**Status: PASSED**
+
 
 ## 4. Priority Scheduling
 - Test: Processes with different priorities.
