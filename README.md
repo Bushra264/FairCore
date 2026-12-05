@@ -81,6 +81,9 @@ make
 
 This compiles the program and creates the executable inside the `build` folder.
 
+**Note:** These commands require GNU Make and a compatible C++17 compiler. On Windows, MSYS2 UCRT64 can be used.
+
+
 ## How to Run
 
 Run:
