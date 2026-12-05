@@ -5,6 +5,15 @@
 - Test: Processes with different arrival times.
 - Expected: Processes execute in arrival order.
 - Check: CT, TAT, WT, RT and Gantt chart.
+**Actual Test Results:**
+- Gantt Chart: P1 (0-5), P2 (5-8), P3 (8-10).
+- Completion Times: 5, 8, 10.
+- Average Turnaround Time: 6.67.
+- Average Waiting Time: 3.33.
+- CPU Utilization: 100%.
+- Starvation Detection: No process exceeded threshold.
+**Status: PASSED**
+
 
 ## 2. SJF Scheduling
 - Test: Processes with different burst times.
