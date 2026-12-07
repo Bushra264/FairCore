@@ -87,7 +87,18 @@ Test Case 5: Round Robin Scheduling
 
 **Expected Result:** Processes should execute in ready queue order, and unfinished processes should return to the queue.
 
-**Status:** Tested.
+**Actual Test Results:**
+
+- **Test Workload:** P1 (AT 0, BT 5), P2 (AT 0, BT 3), P3 (AT 0, BT 2), Time Quantum = 2.
+- **Gantt Chart:** P1 (0-2), P2 (2-4), P3 (4-6), P1 (6-8), P2 (8-9), P1 (9-10).
+- **Completion Times:** 10, 9, 6.
+- **Average Turnaround Time:** 8.33.
+- **Average Waiting Time:** 5.00.
+- **CPU Utilization:** 100%.
+- **Throughput:** 0.30 processes per time unit.
+- **Starvation Detection:** No process exceeded the threshold (10).
+
+**Status: PASSED**
 
 Test Case 6: Priority Scheduling
 
