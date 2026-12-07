@@ -79,7 +79,20 @@ Test Case 4: SJF Scheduling
 
 **Expected Result:** The shortest available job should execute first.
 
-**Status:** Tested.
+### Test Case 4: SJF Scheduling
+
+**Actual Test Results:**
+
+- **Test Workload:** P1 (AT 0, BT 8), P4 (AT 1, BT 2), P3 (AT 2, BT 2).
+- **Gantt Chart:** P1 (0-8), P4 (8-10), P3 (10-12).
+- **Completion Times:** 8, 10, 12.
+- **Average Turnaround Time:** 9.00.
+- **Average Waiting Time:** 5.00.
+- **CPU Utilization:** 100%.
+- **Throughput:** 0.25 processes per time unit.
+- **Starvation Detection:** No process exceeded the threshold (10).
+
+**Status: PASSED**
 
 Test Case 5: Round Robin Scheduling
 
