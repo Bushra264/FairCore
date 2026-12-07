@@ -59,7 +59,19 @@ Test Case 3: FCFS Scheduling
 
 **Expected Result:** The earliest arriving process should execute first, with the documented tie-breaking rules applied.
 
-**Status:** Tested.
+### FCFS Scheduling – Actual Test Results
+
+**Actual Test Results:**
+
+- **Gantt Chart:** P1 (0-5), P2 (5-8), P3 (8-10).
+- **Completion Times:** 5, 8, 10.
+- **Average Turnaround Time:** 7.67.
+- **Average Waiting Time:** 4.33.
+- **CPU Utilization:** 100%.
+- **Throughput:** 0.30 processes per time unit.
+- **Starvation Detection:** No process exceeded the threshold (10).
+
+**Status: PASSED**
 
 Test Case 4: SJF Scheduling
 
