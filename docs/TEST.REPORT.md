@@ -119,7 +119,18 @@ Test Case 6: Priority Scheduling
 
 **Expected Result:** A smaller priority number should represent a higher priority.
 
-**Status:** Tested.
+**Actual Test Results:**
+
+- **Test Workload:** P1 (AT 0, BT 6, Priority 3), P2 (AT 2, BT 3, Priority 1), P3 (AT 3, BT 2, Priority 2).
+- **Gantt Chart:** P1 (0-2), P2 (2-5), P3 (5-7), P1 (7-11).
+- **Completion Times:** 11, 5, 7.
+- **Average Turnaround Time:** 6.00.
+- **Average Waiting Time:** 2.33.
+- **CPU Utilization:** 100%.
+- **Throughput:** 0.27 processes per time unit.
+- **Starvation Detection:** No process exceeded the threshold (10).
+- **Note:** P1 was preempted at time 2 by P2. P3 arrived at time 3 but did not preempt P2 because its priority was lower, which confirms correct preemptive behaviour.
+**Status: PASSED**
 
 Test Case 7: Gantt Chart
 
