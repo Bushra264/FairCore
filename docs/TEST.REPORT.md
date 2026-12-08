@@ -78,6 +78,19 @@ Test Case 4: SJF Scheduling
 **Purpose:** Check whether the process with the shortest burst time is selected among the available processes.
 
 **Expected Result:** The shortest available job should execute first.
+Actual Test Results:**
+
+- **Test Workload:** P1 (AT 0, BT 8), P2 (AT 2, BT 1), P3 (AT 3, BT 2).
+- **Gantt Chart:** P1 (0-2), P2 (2-3), P3 (3-5), P1 (5-11).
+- **Completion Times:** 11, 3, 5.
+- **Average Turnaround Time:** 4.67.
+- **Average Waiting Time:** 1.00.
+- **CPU Utilization:** 100%.
+- **Throughput:** 0.27 processes per time unit.
+- **Starvation Detection:** No process exceeded the threshold (10).
+- **Note:** P1 was preempted at time 2 by P2 and resumed at time 5, which confirms preemptive behaviour.
+
+**Status: PASSED**
 
 ### Test Case 4: SJF Scheduling
 
