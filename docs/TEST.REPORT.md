@@ -167,7 +167,18 @@ Test Case 9: Starvation Detection
 
 **Expected Result:** The program should identify processes whose waiting time exceeds the selected threshold.
 
-**Status:** Tested.
+**Actual Test Results:**
+
+- **Test Workload:** SJF with P1 (AT 0, BT 8), P4 (AT 1, BT 2), P3 (AT 2, BT 2).
+- **Threshold Entered:** 5.
+- **Waiting Times:** P1 = 0, P4 = 7, P3 = 8.
+- **P1:** NOT STARVED.
+- **P4:** STARVED (7 > 5).
+- **P3:** STARVED (8 > 5).
+- **Total Starved Processes:** 2 out of 3.
+- **Comparison:** With threshold 10 on the same workload, no process was reported as starved, which confirms the detection responds to the user-defined threshold.
+
+**Status: PASSED**
 
 Test Case 10: Priority Aging
 
