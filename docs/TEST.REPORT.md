@@ -210,7 +210,24 @@ Test Case 11: Algorithm Comparison
 
 **Expected Result:** The program should display comparison results for the supported scheduling algorithms.
 
-**Status:** Tested.
+**Actual Test Results:**
+
+- **Test Workload:** P1 (AT 0, BT 6, Priority 3), P2 (AT 2, BT 3, Priority 1), P3 (AT 3, BT 2, Priority 2).
+- **Comparison Table:**
+
+| Algorithm | Average WT | Average TAT | CPU Usage | Throughput |
+|---|---|---|---|---|
+| FCFS | 3.33 | 7.00 | 100% | 0.27 |
+| SJF | 3.00 | 6.67 | 100% | 0.27 |
+| Round Robin | 4.00 | 7.67 | 100% | 0.27 |
+| Non-Preemptive Priority | 3.33 | 7.00 | 100% | 0.27 |
+| SRTF | 2.33 | 6.00 | 100% | 0.27 |
+| Preemptive Priority | 2.33 | 6.00 | 100% | 0.27 |
+
+- **Verification:** All values matched hand calculations. The Round Robin values correspond to a time quantum of 2.
+- **Observation:** SRTF and Preemptive Priority gave the lowest average waiting and turnaround times for this workload, and Round Robin gave the highest. All algorithms had the same CPU usage and throughput because the workload has no idle time.
+
+**Status: PASSED**
 
 5. Testing Summary
 
