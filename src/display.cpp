@@ -59,7 +59,8 @@ void showGantt(const vector<Gantt>& chart)
     }
     cout << "+\n";
 
-    cout << chart[0].start;
+    // Correct time alignment
+    cout << right << chart[0].start;
 
     for (auto g : chart)
         cout << setw(width + 1) << g.end;
