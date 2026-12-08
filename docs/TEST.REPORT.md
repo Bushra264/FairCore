@@ -43,7 +43,13 @@ Test Case 1: Manual Input
 
 **Expected Result:** The program should accept valid process details and display the scheduling results.
 
-**Status:** Tested.
+**Actual Test Results:**
+
+- Process details (PID, arrival time, burst time, priority) were entered manually for 1, 3 and 6 processes across FCFS, SJF, Round Robin, Non-Preemptive Priority, SRTF, Preemptive Priority and Compare All runs.
+- Example: Round Robin with P1 (AT 0, BT 5, Priority 2), P2 (AT 0, BT 3, Priority 1), P3 (AT 0, BT 2, Priority 3), Time Quantum = 2.
+- In every run the program accepted the valid input and displayed the Gantt chart, process results table, averages, CPU utilization and throughput.
+
+**Status: PASSED**
 
 Test Case 2: Invalid Process Information
 
@@ -51,7 +57,15 @@ Test Case 2: Invalid Process Information
 
 **Expected Result:** The program should reject invalid process information and ask for valid input.
 
-**Status:** Tested.
+**Actual Test Results:**
+
+- **Duplicate PID:** While entering Process 2 in an SJF run, PID 1 was entered again. The program displayed "PID already exists. Enter a different PID." and asked for the PID again. PID 4 was then accepted.
+- **Zero Burst Time:** Burst time 0 was rejected in both a Non-Preemptive Priority run and an FCFS run with "Invalid input! Enter a value from 1 to 1000000.", and a valid value was accepted afterwards.
+- **Negative Arrival Time:** Arrival time -1 was rejected with "Invalid input! Enter a value from 0 to 1000000." and arrival time 0 was then accepted.
+- **Invalid PID:** PID 0 and PID -1 were rejected with "Invalid input! Enter a value from 1 to 1000000." and a valid PID was accepted afterwards.
+- **Invalid menu choices:** Entering 10 and q at the input method prompt gave "Invalid input! Enter a value from 1 to 2." and the program kept asking.
+
+**Status: PASSED**
 
 Test Case 3: FCFS Scheduling
 
@@ -59,7 +73,7 @@ Test Case 3: FCFS Scheduling
 
 **Expected Result:** The earliest arriving process should execute first, with the documented tie-breaking rules applied.
 
-### FCFS Scheduling – Actual Test Results
+ FCFS Scheduling – Actual Test Results
 
 **Actual Test Results:**
 
@@ -78,22 +92,6 @@ Test Case 4: SJF Scheduling
 **Purpose:** Check whether the process with the shortest burst time is selected among the available processes.
 
 **Expected Result:** The shortest available job should execute first.
-Actual Test Results:**
-
-- **Test Workload:** P1 (AT 0, BT 8), P2 (AT 2, BT 1), P3 (AT 3, BT 2).
-- **Gantt Chart:** P1 (0-2), P2 (2-3), P3 (3-5), P1 (5-11).
-- **Completion Times:** 11, 3, 5.
-- **Average Turnaround Time:** 4.67.
-- **Average Waiting Time:** 1.00.
-- **CPU Utilization:** 100%.
-- **Throughput:** 0.27 processes per time unit.
-- **Starvation Detection:** No process exceeded the threshold (10).
-- **Note:** P1 was preempted at time 2 by P2 and resumed at time 5, which confirms preemptive behaviour.
-
-**Status: PASSED**
-
-### Test Case 4: SJF Scheduling
-
 **Actual Test Results:**
 
 - **Test Workload:** P1 (AT 0, BT 8), P4 (AT 1, BT 2), P3 (AT 2, BT 2).
@@ -104,8 +102,11 @@ Actual Test Results:**
 - **CPU Utilization:** 100%.
 - **Throughput:** 0.25 processes per time unit.
 - **Starvation Detection:** No process exceeded the threshold (10).
+- **Note:** P4 ran before P3 because both had burst 2 and P4 arrived earlier.
 
 **Status: PASSED**
+
+
 
 Test Case 5: Round Robin Scheduling
 
@@ -132,6 +133,46 @@ Test Case 6: Priority Scheduling
 
 **Expected Result:** A smaller priority number should represent a higher priority.
 
+**Actual Test Results (Non-Preemptive Priority):**
+
+- **Test Workload:** P1 (AT 1, BT 5, Priority 2), P2 (AT 2, BT 3, Priority 1), P3 (AT 0, BT 2, Priority 3).
+- **Gantt Chart:** P3 (0-2), P2 (2-5), P1 (5-10).
+- **Completion Times:** 10, 5, 2.
+- **Average Turnaround Time:** 4.67.
+- **Average Waiting Time:** 1.33.
+- **CPU Utilization:** 100%.
+- **Throughput:** 0.30 processes per time unit.
+- **Starvation Detection:** No process exceeded the threshold (10).
+- **Note:** P3 was not interrupted when P1 arrived with a higher priority, which confirms non-preemptive behaviour.
+
+**Status: PASSED**
+
+Test Case 6A: SRTF Scheduling
+
+**Purpose:** Check whether the process with the shortest remaining burst time is selected and whether a running process is preempted when a shorter job arrives.
+
+**Expected Result:** A newly arrived process with a shorter remaining time should preempt the running process, which resumes later.
+
+**Actual Test Results:**
+
+- **Test Workload:** P1 (AT 0, BT 8), P2 (AT 2, BT 1), P3 (AT 3, BT 2).
+- **Gantt Chart:** P1 (0-2), P2 (2-3), P3 (3-5), P1 (5-11).
+- **Completion Times:** 11, 3, 5.
+- **Average Turnaround Time:** 4.67.
+- **Average Waiting Time:** 1.00.
+- **CPU Utilization:** 100%.
+- **Throughput:** 0.27 processes per time unit.
+- **Starvation Detection:** No process exceeded the threshold (10).
+- **Note:** P1 was preempted at time 2 by P2 and resumed at time 5.
+
+**Status: PASSED**
+
+Test Case 6B: Preemptive Priority Scheduling
+
+**Purpose:** Check whether a higher-priority process preempts a running lower-priority process.
+
+**Expected Result:** A newly arrived process with a higher priority (smaller number) should interrupt the running process, which resumes later.
+
 **Actual Test Results:**
 
 - **Test Workload:** P1 (AT 0, BT 6, Priority 3), P2 (AT 2, BT 3, Priority 1), P3 (AT 3, BT 2, Priority 2).
@@ -142,7 +183,8 @@ Test Case 6: Priority Scheduling
 - **CPU Utilization:** 100%.
 - **Throughput:** 0.27 processes per time unit.
 - **Starvation Detection:** No process exceeded the threshold (10).
-- **Note:** P1 was preempted at time 2 by P2. P3 arrived at time 3 but did not preempt P2 because its priority was lower, which confirms correct preemptive behaviour.
+- **Note:** P1 was preempted at time 2 by P2. P3 arrived at time 3 but did not preempt P2 because its priority was lower.
+
 **Status: PASSED**
 
 Test Case 7: Gantt Chart
@@ -151,7 +193,15 @@ Test Case 7: Gantt Chart
 
 **Expected Result:** The Gantt chart should display process names, execution intervals and CPU idle periods when applicable.
 
-**Status:** Tested.
+**Actual Test Results:**
+
+- Gantt charts were generated for FCFS, SJF, Round Robin, Non-Preemptive Priority, SRTF and Preemptive Priority.
+- Each chart showed process names with correct start and end times, for example Round Robin: P1 (0-2), P2 (2-4), P3 (4-6), P1 (6-8), P2 (8-9), P1 (9-10).
+- In the SRTF and Preemptive Priority tests, a preempted process appeared twice in the chart (for example P1 (0-2) and P1 (5-11) in SRTF).
+- **CPU idle period:** FCFS with a single process P1 (AT 1, BT 1) showed IDLE (0-1), P1 (1-2), with CPU utilization 50.00% and throughput 0.50.
+- **Known issue:** in some charts (the "with aging" chart and one FCFS idle run) the time-axis labels are misaligned, for example "01" instead of "0 1". The values are correct and only the display is affected.
+
+**Status: PASSED (minor display issue noted)**
 
 Test Case 8: Performance Metrics
 
@@ -159,7 +209,17 @@ Test Case 8: Performance Metrics
 
 **Expected Result:** The program should calculate and display the correct process metrics and averages.
 
-**Status:** Tested.
+**Actual Test Results:**
+
+- SJF run with P1 (AT 0, BT 8), P4 (AT 1, BT 2), P3 (AT 2, BT 2):
+  - P1: CT 8, TAT 8, WT 0, RT 0.
+  - P4: CT 10, TAT 9, WT 7, RT 7.
+  - P3: CT 12, TAT 10, WT 8, RT 8.
+  - Average Turnaround Time: 9.00. Average Waiting Time: 5.00.
+- Round Robin run showed RT differing from WT, as expected for a preemptive algorithm (P2: WT 6, RT 2; P3: WT 4, RT 4).
+- All values matched hand calculations (TAT = CT - AT, WT = TAT - BT, RT = first start - AT).
+
+**Status: PASSED**
 
 Test Case 9: Starvation Detection
 
@@ -233,4 +293,8 @@ Test Case 11: Algorithm Comparison
 
 Testing was performed during development using different process inputs and scheduling configurations.
 
-The main purpose was to verify the scheduling logic, calculations, input validation, Gantt chart and additional
+The main purpose was to verify the scheduling logic, calculations, input validation, Gantt chart generation and the additional starvation detection and priority aging features.
+
+All six scheduling algorithms (FCFS, SJF, Round Robin, Non-Preemptive Priority, SRTF and Preemptive Priority) were run with manual input, and their actual outputs matched hand-calculated results. The SRTF and Preemptive Priority tests used staggered arrival times, so the Gantt charts show a process being interrupted and resumed. Starvation detection, priority aging and the algorithm comparison were also run and checked.
+
+A minor display issue was noted: the time-axis labels under some Gantt charts are misaligned (for example "01" instead of "0 1"). The values are correct.
