@@ -186,7 +186,23 @@ Test Case 10: Priority Aging
 
 **Expected Result:** The aging mechanism should improve the priority of waiting processes according to the configured aging amount and interval.
 
-**Status:** Tested.
+**Actual Test Results (Fixed Aging Test Case, menu option 9):**
+
+- **Test Workload:** P1 (AT 0, BT 4), P2 (AT 0, BT 3), P3 (AT 2, BT 3), P4 (AT 4, BT 3), P5 (AT 6, BT 3), P6 (AT 8, BT 3).
+- **Without Aging (Non-Preemptive Priority):**
+  - Gantt Chart: P2 (0-3), P3 (3-6), P4 (6-9), P5 (9-12), P6 (12-15), P1 (15-19).
+  - Average Turnaround Time: 7.33. Average Waiting Time: 4.17.
+  - P1 waited 15 time units.
+- **With Aging:**
+  - Gantt Chart: P2 (0-3), P3 (3-6), P4 (6-9), P5 (9-12), P1 (12-16), P6 (16-19).
+  - Average Turnaround Time: 7.50. Average Waiting Time: 4.33.
+  - P1 waited 12 time units.
+- **Completion Times (Without Aging / With Aging):** P1: 19 / 16, P2: 3 / 3, P3: 6 / 6, P4: 9 / 9, P5: 12 / 12, P6: 15 / 19.
+- **CPU Utilization:** 100%. **Throughput:** 0.32 processes per time unit.
+- **Observation:** Aging improved the priority of the long-waiting P1, so it finished at 16 instead of 19. P6 finished later (19 instead of 15). Overall averages rose slightly (7.33 to 7.50), which is the cost of preventing starvation.
+- **Known issue:** the time axis under the "with aging" Gantt chart is misaligned (the first labels run together as "03"). The values are correct and only the display is affected.
+
+**Status: PASSED (minor display issue noted)**
 
 Test Case 11: Algorithm Comparison
 
